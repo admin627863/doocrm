@@ -1,0 +1,36 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-01-31 10:55:32.680786",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "json": "{\"filters\":[],\"fields\":[[\"name\",\"Timesheet\"],[\"docstatus\",\"Timesheet\"],[\"employee\",\"Timesheet\"],[\"employee_name\",\"Timesheet\"],[\"total_hours\",\"Timesheet\"],[\"end_date\",\"Timesheet\"],[\"status\",\"Timesheet\"],[\"to_time\",\"Timesheet Detail\"],[\"project\",\"Timesheet Detail\"],[\"custom_ot_on_holiday\",\"Timesheet Detail\"],[\"hours\",\"Timesheet Detail\"],[\"custom_ot_hour\",\"Timesheet Detail\"],[\"start_date\",\"Timesheet\"],[\"from_time\",\"Timesheet Detail\"]],\"order_by\":\"`tabTimesheet`.`modified` asc\",\"add_totals_row\":0,\"page_length\":2500,\"column_widths\":{\"name\":120,\"employee\":120,\"employee_name\":120,\"total_hours\":120,\"end_date\":120,\"status\":120,\"Timesheet Detail:to_time\":120,\"Timesheet Detail:project\":120,\"Timesheet Detail:custom_ot_on_holiday\":120,\"Timesheet Detail:hours\":120,\"Timesheet Detail:custom_ot_hour\":120,\"start_date\":120,\"Timesheet Detail:from_time\":120},\"group_by\":null}",
+ "letter_head": "No Letter Head",
+ "letterhead": null,
+ "modified": "2026-01-31 10:55:32.680786",
+ "modified_by": "Administrator",
+ "module": "Doocrm",
+ "name": "Timesheet Summary - Project",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Timesheet",
+ "report_name": "Timesheet Summary - Project",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Projects User"
+  },
+  {
+   "role": "HR User"
+  }
+ ],
+ "timeout": 0
+}

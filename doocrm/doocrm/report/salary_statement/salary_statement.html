@@ -1,0 +1,162 @@
+<table width="100%" style="margin-bottom: 20px;">
+    <tr>
+      <td width="25%">
+              {% if (filters.company == "Qiso Cafe & Mnimart Happiness Fzco") { %}
+          <img width="300" height="100" src="/files/qiso.jpg" alt="Qiso Logo">
+      {% } else if (filters.company == "New Qiso Express Minimart LLC") { %}
+          <img width="300" height="100" src="/files/qiso.jpg" alt="Qiso Logo">
+      {% } else if (filters.company == "ILAJ Services Fzco") { %}
+          <img width="300" height="100" src="/files/ilaj.jpeg" alt="SASD Logo">
+      {% } else if (filters.company == "HAL Technical Service") { %}
+          <img width="300" height="100" src="/files/hal.jpeg" alt="SASD Logo">
+      {% } else if (filters.company == "Sun and Sand Real Estate Broker") { %}
+          <img width="300" height="100" src="/files/sasre.png" alt="SASD Logo">
+      {% } else if (filters.company == "Symbiosis Owner Association Management Services") { %}
+          <img width="300" height="100" src="/files/Sysmbiosi.png" alt="SASD Logo">
+      {% } else { %}
+          <img width="300" height="100" src="/files/SASD-LOGO.png" alt="SASD Logo">
+      {% } %}
+      </td>
+      <td width="50%" style="text-align: center; font-weight: bold;">
+        &nbsp;
+        <!-- <br><br>{% if filters.company %}{{ filters.company }}{% endif %} <br>
+        Salary Statement<br>
+        Date from {% if filters.from_date %}{%= frappe.datetime.str_to_user(filters.from_date) %}{% endif %}
+        to {% if filters.to_date %}{%= frappe.datetime.str_to_user(filters.to_date) %}{% endif %} -->
+      </td>
+      <td width="25%"> &nbsp;</td>
+    </tr>
+</table>
+
+<table width="100%" class="tablepadding">
+    <tr>
+        <td style="background-color:rgb(189, 189, 189);text-align:center;font-size:weight;font-size:7.5pt" colspan="14">
+{% 
+  var start = filters.from_date ? new Date(filters.from_date) : null;
+  var monthName = start 
+    ? start.toLocaleString("default", { month: "long" }) 
+    : "";
+  var year = start ? start.getFullYear() : "";  // Extracting the year
+%}
+
+{% if (monthName && year) { %}
+    SALARY STATEMENT: {{ monthName }} {{ year }}
+{% endif %}
+
+        </td>
+        <td style="background-color:rgb(189, 189, 189);text-align:center;font-size:weight;font-size:7.5pt" colspan="3">Mode Of Transfer</td>
+    </tr>
+    <tr>
+        <td style="border:1px solid black;font-size:7.5pt">SI No</td>
+        <td style="border:1px solid black;font-size:7.5pt">Name</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:rgb(189, 189, 189)">Monthly Salary</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:rgb(189, 189, 189)">Total Employees</td>
+        <!-- <td style="border:1px solid black;font-size:7.5pt">Salary Per Day</td>
+        <td style="border:1px solid black;font-size:7.5pt">OT Per Hours</td>
+        <td style="border:1px solid black;font-size:7.5pt">OT Hours</td> -->
+        <td style="border:1px solid black;font-size:7.5pt">OT Amount</td>
+        <td style="border:1px solid black;font-size:7.5pt">Any Other Additional</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:rgb(189, 189, 189);width:80px">Total Addtiional</td>
+        <!-- <td style="border:1px solid black;font-size:7.5pt;width:60px">No. Days Absent</td> -->
+        <td style="border:1px solid black;font-size:7.5pt">Absent Amount</td>
+        <td style="border:1px solid black;font-size:7.5pt">Any Other Deduction</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:#ffd8b1;">Total deduction</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:#ddcef6;">Net Pay</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:rgb(169, 217, 166);">Salary Of Month</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:#FDFD96;">Bank</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:#FDFD96;">Exchange</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:rgb(189, 189, 189);">Pension /Including Company </td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:rgb(189, 189, 189);">Bank</td>
+        <td style="border:1px solid black;font-size:7.5pt;background-color:rgb(189, 189, 189);">Cash</td>
+    </tr>
+   {% var j = 1; %}
+    {% var total_add = 0; %}
+     {% var total_net = 0; %}
+{% for(var i=0, l=data.length; i<l; i++) { %}
+    <tr>
+        {% if(i < l - 1) { %}
+        <td style="border:1px solid black;font-size:7pt">{%= j %}</td>
+        <td style="border:1px solid black;font-size:7pt">{%= data[i]["company"] %}</td>
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= format_number(data[i]["monthly_salary"]) %}</td>
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= data[i]["employee_count"] %}</td>
+        <!-- <td style="border:1px solid black;font-size:7pt">{%= format_number(data[i]["salary_per_day"]) %}</td> -->
+        <!-- <td style="border:1px solid black;font-size:7pt"></td> -->
+        <!-- <td style="border:1px solid black;font-size:7pt">{%= data[i]["ot_hours"] %}</td> -->
+        <td style="border:1px solid black;font-size:7pt">{%= format_number(data[i]["ot_amount"]) %}</td>
+        <td style="border:1px solid black;font-size:7pt">{%= format_number(data[i]["additional"] ) %}</td> <!-- Other Allowance -->
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= format_number(data[i]["ot_amount"] + data[i]["additional"]) %}</td> 
+        <!-- <td style="border:1px solid black;font-size:7pt">{%= data[i]["absent_days"] %}</td>  -->
+        <td style="border:1px solid black;font-size:7pt">{%= data[i]["absent_amount"] %}</td> 
+        <td style="border:1px solid black;font-size:7pt">{%= format_number(data[i]["other_deductions"] ) %}</td> <!-- Gross Pay -->        
+        <td style="background-color:#ffd8b1;border:1px solid black;font-size:7pt">{%= format_number(data[i]["deductions"]) %}</td>
+        <td style="background-color: #ddcef6;border:1px solid black;font-size:7pt">{%= data[i]["net_pay"] < 0 ? '<span style="color:red">' + format_number(-data[i]["net_pay"]) + '</span>' : format_number(data[i]["net_pay"]) %}</td>
+        <td style="background-color: rgb(169, 217, 166);border:1px solid black;font-size:7pt">{%= format_number(data[i]["net_pay"] + data[i]["monthly_salary"]) %}</td>
+        <td style="background-color:#FDFD96;border:1px solid black;font-size:7pt">{%= format_number(data[i]["bank"]) %}</td>    
+        <td style="border:1px solid black;font-size:7pt;background-color:#FDFD96;">{%= format_number(data[i]["exchange"]) %}</td>
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= format_number(data[i]["eps"]) %}</td>
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= format_number(data[i]["bank_transfer"]) %}</td>    
+        <td style="border:1px solid black;font-size:7pt;background-color:rgb(189, 189, 189);">{%= format_number(data[i]["cash"]) %}</td> 
+        {% total_add += (data[i]["ot_amount"] + data[i]["additional"]); %}
+        {% total_net += (data[i]["net_pay"] + data[i]["monthly_salary"]); %}
+        {% } else { %}
+        <td colspan="2" style="border:1px solid black;font-size:7pt"><b>TOTAL</b></td>
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= format_number(data[i]["monthly_salary"]) %}</td> <!-- Monthly Salary -->
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">-</td>
+        <!-- <td style="border:1px solid black;font-size:7pt">{%= format_number(data[i]["salary_per_day"]) %}</td> -->
+        <!-- <td style="border:1px solid black;font-size:7pt">-</td>
+        <td style="border:1px solid black;font-size:7pt">-</td> -->
+        <td style="border:1px solid black;font-size:7pt">{%= format_number(data[i]["ot_amount"]) %}</td>
+        <td style="border:1px solid black;font-size:7pt">{%= format_number(data[i]["additional"]) %}</td> <!-- OT Amount -->
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= format_number(total_add) %}</td>
+        <!-- <td style="border:1px solid black;font-size:7pt">-</td> -->
+        <td style="border:1px solid black;font-size:7pt">{%= data[i]["absent_amount"] %}</td>
+        <td style="border:1px solid black;font-size:7pt">{%= format_number(data[i]["other_deductions"]) %}</td> <!-- Gross Pay -->        
+        <td style="background-color:#ffd8b1;border:1px solid black;font-size:7pt">{%= format_number(data[i]["deductions"]) %}</td>
+        <td style="background-color: #ddcef6;border:1px solid black;font-size:7pt">{%= data[i]["net_pay"] < 0 ? '<span style="color:red">' + format_number(-data[i]["net_pay"]) + '</span>' : format_number(data[i]["net_pay"]) %}</td>
+        <td style="background-color: rgb(169, 217, 166);border:1px solid black;font-size:7pt">{%= format_number(total_net) %}</td>
+        <td style="background-color:#FDFD96;border:1px solid black;font-size:7pt">{%= format_number(data[i]["bank"]) %}</td>    
+        <td style="border:1px solid black;font-size:7pt;background-color:#FDFD96;">{%= format_number(data[i]["exchange"]) %}</td>
+                <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= format_number(data[i]["eps"]) %}</td>
+        <td style="background-color:rgb(189, 189, 189);border:1px solid black;font-size:7pt">{%= format_number(data[i]["bank_transfer"]) %}</td>   
+        <td style="border:1px solid black;font-size:7pt;background-color:rgb(189, 189, 189);">{%= format_number(data[i]["cash"]) %}</td> 
+        {% } %}
+        {% j = j + 1; %}
+    </tr>
+    {% } %}
+</table>
+<table width="100%">
+    <tr>
+        <td><b>Note:</b></td>
+        <td colspan="5" style="font-weight: bold;">1. Salary of 90% Employees must go from WPS.</td>
+    </tr>
+    {% if filters.from_date %}
+    <tr>
+        <td></td>
+        <td colspan="5" style="font-weight: bold;">2. Salary period from {%= frappe.datetime.str_to_user(filters.from_date) %} to {%= frappe.datetime.str_to_user(filters.to_date) %}</td>
+    </tr>
+     {% endif %}
+     <tr>
+        <td></td>
+        <td style="font-weight: bold;width:40%"><span style="color:red">Note:<br></span>Every 5th of the month, the percentage report from  ministary  of labour website to be give to Mr. Sailesh Sir</td>
+        <td style="font-weight: bold;"><u>Prepared By:</u><br>Name:<br>Signature:</td>
+        <td style="font-weight: bold;"><u>Checked By:</u><br>Name:<br>Signature:</td>
+        <td style="font-weight: bold;"><u>Approved By:</u><br>Name:<br>Signature:</td>
+        <td style="font-weight: bold;"><u>Date:</u></td>
+    </tr>
+
+</table>
+<style>
+    .print-format .tablepadding td{
+        padding-top:1.7mm !important;
+        padding-right:1mm !important;
+        padding-left:1mm !important;
+        padding-bottom:1.7mm !important;
+    }
+     .print-format {
+        margin-top: 2mm;
+        margin-right:1mm;
+        margin-left:1mm;
+        margin-bottom: 1mm;
+
+     }
+</style>

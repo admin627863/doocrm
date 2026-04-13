@@ -1,0 +1,39 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2025-08-09 15:39:42.754482",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "json": "{\"columns\":[{\"label\":\"Salary Slip ID\",\"fieldname\":\"salary_slip_id\",\"fieldtype\":\"Link\",\"options\":\"Salary Slip\",\"width\":150,\"id\":\"salary_slip_id\",\"name\":\"Salary Slip ID\",\"editable\":false,\"compareValue\":null},{\"label\":\"Employee\",\"fieldname\":\"employee\",\"fieldtype\":\"Link\",\"options\":\"Employee\",\"width\":120,\"id\":\"employee\",\"name\":\"Employee\",\"editable\":false,\"compareValue\":null},{\"label\":\"Employee Name\",\"fieldname\":\"employee_name\",\"fieldtype\":\"Data\",\"width\":140,\"id\":\"employee_name\",\"name\":\"Employee Name\",\"editable\":false,\"compareValue\":null},{\"label\":\"Leave Without Pay\",\"fieldname\":\"leave_without_pay\",\"fieldtype\":\"Float\",\"width\":50,\"id\":\"leave_without_pay\",\"name\":\"Leave Without Pay\",\"editable\":false,\"compareValue\":null},{\"label\":\"Absent Days\",\"fieldname\":\"absent_days\",\"fieldtype\":\"Float\",\"width\":50,\"id\":\"absent_days\",\"name\":\"Absent Days\",\"editable\":false,\"compareValue\":null},{\"label\":\"Absence Deduction (Full)\",\"fieldname\":\"absence_deduction_(full)\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":120,\"id\":\"absence_deduction_(full)\",\"name\":\"Absence Deduction (Full)\",\"editable\":false,\"compareValue\":null},{\"label\":\"EPS Deduction\",\"fieldname\":\"eps_deduction\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":120,\"id\":\"eps_deduction\",\"name\":\"EPS Deduction\",\"editable\":false,\"compareValue\":null},{\"label\":\"Fines & Deductions\",\"fieldname\":\"fines_&_deductions\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":120,\"id\":\"fines_&_deductions\",\"name\":\"Fines & Deductions\",\"editable\":false,\"compareValue\":null},{\"label\":\"Loan Repayment\",\"fieldname\":\"total_loan_repayment\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":120,\"id\":\"total_loan_repayment\",\"name\":\"Loan Repayment\",\"editable\":false,\"compareValue\":null},{\"label\":\"Total Deduction\",\"fieldname\":\"total_deduction\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":120,\"id\":\"total_deduction\",\"name\":\"Total Deduction\",\"editable\":false,\"compareValue\":null}],\"filters\":{\"from_date\":\"2025-07-01\",\"to_date\":\"2025-08-09\",\"currency\":\"AED\",\"company\":\"Sun and Sand Building Contracting LLC\",\"docstatus\":\"Submitted\"}}",
+ "letterhead": null,
+ "modified": "2026-01-24 14:22:50.076418",
+ "modified_by": "Administrator",
+ "module": "Doocrm",
+ "name": "Deduction Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Salary Slip",
+ "reference_report": "Salary Register",
+ "report_name": "Deduction Report",
+ "report_type": "Custom Report",
+ "roles": [
+  {
+   "role": "HR User"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "Employee"
+  },
+  {
+   "role": "Employee Self Service"
+  }
+ ],
+ "timeout": 0
+}
